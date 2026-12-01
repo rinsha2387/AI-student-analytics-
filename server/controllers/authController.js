@@ -116,9 +116,7 @@ const sendRegisterOTP = async (req, res) => {
   }
 };
 
-// ==========================================
-// REGISTER - VERIFY OTP
-// ==========================================
+
 const verifyRegisterOTP = async (req, res) => {
   try {
     const { name, email, institution, otp } = req.body;
@@ -175,8 +173,7 @@ const verifyRegisterOTP = async (req, res) => {
       });
     }
 
-    // The first person to register an institution becomes its manager.
-    // Anyone who joins an existing institution must be approved first.
+    
     const institutionHasManager = await User.exists({
       ...institutionQuery(institution),
       role: { $in: ["manager", "admin"] },

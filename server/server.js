@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -53,7 +52,6 @@ app.use("/api/analysis-history", require("./routes/analysisHistoryRoutes"));
 app.use("/api/settings", require("./routes/settingsRoutes"));
 app.use("/api/sales", require("./routes/salesRoutes"));
 
-// Start server after database connection
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
