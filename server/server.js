@@ -21,11 +21,31 @@ app.use(
 
 app.use(express.json());
 
-// Health check
-app.get("/health", (req, res) => {
+const healthResponse = (req, res) => {
   res.status(200).json({
     success: true,
     message: "AI Student Analytics API is running",
+  });
+};
+
+// Health checks
+app.get("/health", healthResponse);
+app.get("/api/health", healthResponse);
+
+// Root route: send visitors to the frontend app when CLIENT_URL is configured.
+app.get("/", (req, res) => {
+  const frontendUrl = allowedOrigins.find(
+    (url) => url.startsWith("http://") || url.startsWith("https://")
+  );
+
+  if (frontendUrl && !frontendUrl.includes("localhost")) {
+    return res.redirect(frontendUrl);
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: "AI Student Analytics API is running",
+    note: "Open the Vercel frontend URL to use the app. API endpoints are under /api.",
   });
 });
 
